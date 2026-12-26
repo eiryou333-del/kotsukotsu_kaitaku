@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>こつこつ開拓工房</title>
+<style>
+:root{--ink:#243d38;--muted:#718077;--paper:#fbf9f2;--cream:#eee9da;--line:#deddd0;--green:#286b59;--gold:#a77b3c;--soft:#e0ece3;--red:#a65142;--shadow:0 4px 20px #26382b0b}
+*{box-sizing:border-box}body{margin:0;background:#f2f0e7;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:14px;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer;color:inherit;touch-action:manipulation}button:disabled{cursor:default;opacity:.42}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a77b3c;outline-offset:2px}a{color:inherit}.top{position:sticky;top:0;z-index:5;background:#233f37;color:#fffbee;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 3px 10px #1c31232b}.brand{font-size:20px;font-weight:800;letter-spacing:.04em;white-space:nowrap}.brand small{display:block;font-weight:400;font-size:10px;letter-spacing:.18em;color:#c9d9c9}.topstats{display:flex;gap:18px;align-items:center;font-weight:700;white-space:nowrap}.topstats small{color:#c9d9c9;font-weight:400;font-size:10px;display:block}.shell{max-width:1450px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:22px;padding:22px}.side{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 105px);overflow:auto;scrollbar-width:thin}.side h3{font-size:11px;color:var(--muted);letter-spacing:.12em;margin:20px 10px 5px}.side h3:first-child{margin-top:0}.nav{display:flex;align-items:center;gap:9px;padding:9px 10px;width:100%;border:0;background:transparent;text-align:left;border-radius:8px;font-weight:650}.nav:hover{background:#e6e8dd}.nav.active{background:#d8e6d9;color:#225844}.nav .nlevel{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600}.nav .dot{height:7px;width:7px;background:#bb8351;border-radius:50%}.main{min-width:0}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.heading h1{font-size:26px;letter-spacing:.02em;line-height:1.25;margin:0}.heading p{margin:5px 0 0;color:var(--muted);font-size:13px}.panel{border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:18px;box-shadow:var(--shadow);min-width:0}.panel h2,.panel h3{margin:0 0 10px;font-size:17px}.panel h3{font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.mono{font-variant-numeric:tabular-nums}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.stack{display:grid;gap:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.workgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(275px,.85fr);gap:14px;align-items:start}.btn{border:1px solid var(--line);background:#fffdf8;padding:10px 13px;border-radius:8px;font-weight:650;min-height:42px;transition:background .12s,transform .1s}.btn:not(:disabled):hover{background:#e7eee5;border-color:#aebfae}.btn:not(:disabled):active{transform:translateY(1px)}.primary{background:var(--green);border-color:var(--green);color:white}.primary:not(:disabled):hover{background:#205642;color:white}.ghost{background:transparent}.danger{color:var(--red)}.wide{width:100%}.bar{height:7px;background:#e8e8df;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#62977a;border-radius:8px}.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#f0eee3;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:650}.chip.green{background:#e1eee2;color:#2e684d;border-color:#c4d8c4}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:9px}.option{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fffdf7;padding:12px;min-height:108px;display:flex;flex-direction:column;gap:5px}.option:not(:disabled):hover{border-color:#64937b;background:#f1f5ec}.option .name{font-weight:750}.option .ico{font-size:23px}.option .foot{margin-top:auto;font-size:11px;color:var(--muted)}.hr{height:1px;background:var(--line);margin:14px 0}.stat{padding:12px;border:1px solid var(--line);border-radius:10px;background:#faf8f0}.stat b{display:block;font-size:22px;line-height:1.2}.stat small{color:var(--muted)}.steps{display:flex;gap:5px;margin:12px 0 18px}.steps span{flex:1;height:5px;background:#e5e5da;border-radius:4px}.steps .done{background:#719c79}.steps .now{background:#ba8a4b}.work-title{font-size:20px;font-weight:800;margin:0 0 4px}.workarea{background:#e9e6d8;border:1px solid #d6d1bf;border-radius:12px;padding:15px;margin-top:13px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:510px;margin:4px auto}.tile{border:1px solid #b8b7a6;border-radius:11px;min-height:72px;padding:8px 4px;background:#f8f4e7;box-shadow:0 3px 0 #c4bfab;font-size:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}.tile small{font-size:11px;font-weight:650;line-height:1.2}.tile.cleared{background:#d6e5d3;box-shadow:none;color:#59705b;opacity:.68}.tile:not(:disabled):hover{border-color:#6e8b68;background:#edf3e7}.tile:disabled{opacity:.68}.tile:active:not(:disabled){transform:translateY(2px);box-shadow:none}.message{min-height:22px;font-size:12px;color:var(--green);margin:9px 0 0}.message.error{color:var(--red)}.doc{background:#fffdf5;border:1px solid #d9d4bd;border-radius:4px;padding:15px;box-shadow:2px 3px 0 #e4dfcb}.doc strong{display:block;border-bottom:1px solid #ddd5bd;padding-bottom:7px;margin-bottom:8px}.doc dl{display:grid;grid-template-columns:1fr 1.3fr;gap:6px 10px;margin:0;font-size:13px}.doc dt{color:#7b786a}.doc dd{margin:0;font-weight:700}.comparegrid{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:10px;align-items:start}.reference{max-height:320px;overflow:auto;display:grid;gap:6px}.ref{border:1px solid var(--line);border-radius:7px;padding:8px;background:#fffdf7}.ref b{font-size:13px}.ref .small{font-size:11px}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-top:12px}.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:9px 0}.entry:last-child{border-bottom:0}.entry b{font-size:13px}.filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.input{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#fffdf8;color:var(--ink);min-height:40px}.filter .input{flex:1}.rare0{color:#718077}.rare1{color:#398660}.rare2{color:#2c73a4}.rare3{color:#8950ab}.rare4{color:#ae751d}.rare5{color:#b74662}.rare6{color:#9c3675}.bookitem{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fffdf7;min-width:0}.bookitem.locked{background:#efeee7;color:#8c9288}.bookitem .ico{font-size:25px}.bottomnav{display:none}.toast{position:fixed;right:18px;bottom:18px;z-index:15;background:#254c3f;color:#fffdf5;padding:12px 18px;border-radius:10px;box-shadow:0 4px 18px #26382b44;max-width:min(90vw,430px);font-size:13px;pointer-events:none}.toast.hidden{display:none}.log{padding:0;list-style:none;margin:0}.log li{border-bottom:1px solid var(--line);padding:8px 0;font-size:12px}.rank{background:#e5eddf}.cardface{text-align:center;border:5px solid #b39a62;border-radius:13px;min-height:130px;background:linear-gradient(145deg,#f7e8bc,#dae9d7);padding:12px;box-shadow:0 4px 0 #a79268}.cardface .symbol{font-size:42px;line-height:1.2}.taskicon{font-size:34px;line-height:1.1}.notice{padding:10px 12px;background:#e8ebdc;border-radius:8px;color:#4d6352;font-size:12px}.mobilemenu{display:none}.comparegrid .doc{height:100%}details summary{cursor:pointer}.empty{padding:24px 8px;color:var(--muted);text-align:center}.kbd{font-size:10px;color:var(--muted)}.source{font-size:11px;color:var(--muted);margin-top:3px}
+@media(max-width:1000px){.shell{grid-template-columns:190px minmax(0,1fr);gap:14px;padding:14px}.workgrid{grid-template-columns:1fr}.side{top:80px}.topstats{gap:12px}.panel{padding:14px}}
+@media(max-width:700px){.top{padding:10px 12px;gap:8px}.top>.row{min-width:0}.brand{overflow:hidden;text-overflow:ellipsis}.topstats>div:last-child{max-width:72px;overflow:hidden;text-overflow:ellipsis}.brand{font-size:16px}.brand small{font-size:9px}.topstats{font-size:12px;gap:9px}.topstats small{font-size:9px}.shell{display:block;padding:12px 10px 90px}.side{display:none;position:fixed;top:61px;left:0;bottom:60px;width:min(310px,85vw);max-height:none;background:#f3f1e8;z-index:10;padding:12px;box-shadow:5px 0 24px #233f3744}.side.open{display:block}.mobilemenu{display:inline-block;padding:5px 7px;border:1px solid #6f9585;background:none;color:white;border-radius:6px}.heading h1{font-size:22px}.panel{padding:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.option{padding:10px;min-height:105px}.grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fbf9f2;z-index:9;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}.bottomnav button{background:none;border:0;font-size:11px;display:grid;gap:1px;justify-items:center;min-width:55px;min-height:42px}.bottomnav button span{font-size:18px}.bottomnav button.active{color:var(--green);font-weight:800}.toast{bottom:74px}.tile{min-height:65px;font-size:24px}.workarea{padding:10px}.comparegrid{grid-template-columns:1fr}.comparegrid .reference{max-height:210px}.stats-hide{display:none}}
+</style>
+</head><body>
+<header class="top"><div class="row"><button class="mobilemenu" onclick="toggleMenu()" aria-label="作業一覧">☰</button><div class="brand">🌿 こつこつ開拓工房<small>採取・生産・鑑定</small></div></div><div class="topstats" id="topstats"></div></header>
+<div class="shell"><nav class="side" id="sidebar"></nav><main class="main" id="main"></main></div>
+<nav class="bottomnav" id="bottomnav"></nav><div class="toast hidden" id="toast" role="status"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), fmt=n=>Number(n||0).toLocaleString("ja-JP"), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SK={
+mine:["採掘","⛏️","採取","岩のひびを調べ、砕いて鉱石を拾う。"],
+wood:["伐採","🪓","採取","枝を払い、木材を切り分けて回収する。"],
+fish:["釣り","🎣","採取","エサと水面の印を照合し、魚を引き上げる。"],
+herb:["採集","🌿","採取","植物資料をもとに、葉や花を探して摘み取る。"],
+farm:["農業","🌱","採取","土を整え、種を植え、育った作物を収穫する。"],
+arch:["考古学","🏺","採取","土を払い、破片を照合して遺物を復元する。"],
+smelt:["精錬","🔥","生産","鉱石を選び、炉の条件を合わせて鋳造する。"],
+smith:["鍛冶","⚒️","生産","図面の寸法と部品を照合し、金属を成形する。"],
+carp:["木工","🪚","生産","長さや木目を確認し、切断して組み立てる。"],
+sew:["裁縫","🧵","生産","布の色と型紙を合わせ、手順通りに縫う。"],
+cook:["料理","🍲","生産","レシピ通りに材料を選び、調理する。"],
+alchemy:["錬金術","⚗️","生産","調合票の分量と順番に従って調合する。"],
+gem:["宝石加工","💎","生産","原石の汚れを取り、指定された形に研磨する。"],
+appraise:["鑑定","🔎","検査","標本の性質と資料を照合し、正体を特定する。"],
+sort:["仕分け","📦","検査","色・形・刻印・規格を照合して分類する。"],
+card:["カード収集","🃏","収集","パックを開封し、1枚ずつ確認して収録する。"]
+};
+const LEVELS=[1,3,6,10,16,25,40,60];
+const TIER=["初級","素材","上級","特選","希少","古代","星界","幻界"];
+const ITEMS={}, REC={}, GATHER={};
+function item(id,name,icon,cat,tier=0,source="",price=0){ITEMS[id]={id,name,icon,cat,tier,source,price:price||3+tier*5};return id}
+function recipe(id,skill,name,out,inputs,tier=0,qty=1){REC[id]={id,skill,name,out,inputs,tier,qty};return id}
+const materials={
+mine:["銅鉱石","鉄鉱石","銀鉱石","金鉱石","白金鉱石","月鋼鉱石","星晶鉱石","幻虹鉱石"],
+wood:["樫の丸太","松の丸太","桜の丸太","黒檀の丸太","月桂の丸太","古樹の丸太","星樹の丸太","幻樹の丸太"],
+fish:["小川の魚","銀鱒","縞鮭","黄金鯉","月光魚","古代魚","星海魚","幻虹魚"],
+herb:["若葉草","青鈴草","赤月花","金香草","霧の花","古代薬草","星露花","幻虹花"],
+farm:["小麦","綿花","林檎","香辛果","月の実","古代穀","星麦","幻果"],
+arch:["土器片","石版片","青銅遺物","銀の装飾片","月の彫像","古代碑文","星砂の器","幻界の遺物"]
+};
+const icons={mine:"🪨",wood:"🪵",fish:"🐟",herb:"🌿",farm:"🌾",arch:"🏺"};
+const metals=["銅","鉄","銀","金","白金","月鋼","星晶","幻虹"];
+const woods=["樫","松","桜","黒檀","月桂","古樹","星樹","幻樹"];
+const herbs=["若葉","青鈴","赤月","金香","霧","古代","星露","幻虹"];
+const gems=["水晶","翡翠","紫晶","黄玉","月長石","古代紅玉","星光石","幻虹石"];
+const fabrics=["生成り","青藍","桜色","金糸","月白","古代絹","星織","幻彩"];
+for(const k of Object.keys(materials)){GATHER[k]=[];materials[k].forEach((n,i)=>GATHER[k].push(item(k+i,n,icons[k],k,i,SK[k][0])))}
+item("stone","小石","🪨","mine",0,"採掘");item("fiber","植物繊維","🧶","herb",0,"採集・農業");item("chip","木片","🪵","wood",0,"伐採");item("ticket","仕事券","🎟️","other",0,"仕分け・納品");item("box","未開封パック","📦","card",0,"雑貨店・カード収集");item("dirt","発掘土","🟤","arch",0,"考古学");item("salt","岩塩","🧂","mine",0,"採掘");
+for(let i=0;i<8;i++){
+  item("ingot"+i,metals[i]+"インゴット","▰","smelt",i,"精錬");
+  item("part"+i,metals[i]+"の金具","⚙️","smith",i,"鍛冶");
+  item("board"+i,woods[i]+"の板材","▤","carp",i,"木工");
+  item("furn"+i,woods[i]+"の小箱","🧰","carp",i,"木工");
+  item("cloth"+i,fabrics[i]+"布","🧵","sew",i,"裁縫");
+  item("wear"+i,fabrics[i]+"の袋","👝","sew",i,"裁縫");
+  item("meal"+i,materials.fish[i]+"の煮込み","🍲","cook",i,"料理");
+  item("potion"+i,herbs[i]+"の調合液","🧪","alchemy",i,"錬金術");
+  item("unknown"+i,"未鑑定標本 "+["A","B","C","D","E","F","G","H"][i],"❔","appraise",i,"採掘・考古学");
+  item("rough"+i,gems[i]+"の原石","🔸","gem",i,"鑑定・採掘");
+  item("polish"+i,"研磨済み"+gems[i],"💎","gem",i,"宝石加工");
+  item("relic"+i,["復元土器","復元石版","青銅の護符","銀の飾り","月の小像","古代の碑","星器","幻界の宝器"][i],"🏺","arch",i,"考古学");
+  recipe("smelt"+i,"smelt",ITEMS["ingot"+i].name,"ingot"+i,{["mine"+i]:3},i);
+  recipe("smith"+i,"smith",ITEMS["part"+i].name,"part"+i,{["ingot"+i]:1,["board"+i]:1},i);
+  recipe("board"+i,"carp",ITEMS["board"+i].name,"board"+i,{["wood"+i]:2},i,2);
+  recipe("furn"+i,"carp",ITEMS["furn"+i].name,"furn"+i,{["board"+i]:2,["part"+i]:1},i);
+  recipe("cloth"+i,"sew",ITEMS["cloth"+i].name,"cloth"+i,{fiber:3,...(i?{["herb"+i]:1}:{})},i);
+  recipe("wear"+i,"sew",ITEMS["wear"+i].name,"wear"+i,{["cloth"+i]:2},i);
+  recipe("cook"+i,"cook",ITEMS["meal"+i].name,"meal"+i,{["fish"+i]:2,["farm"+i]:1},i);
+  recipe("alchemy"+i,"alchemy",ITEMS["potion"+i].name,"potion"+i,{["herb"+i]:2,["farm"+i]:1},i);
+  recipe("gem"+i,"gem",ITEMS["polish"+i].name,"polish"+i,{["rough"+i]:1},i);
+  recipe("restore"+i,"arch",ITEMS["relic"+i].name,"relic"+i,{["arch"+i]:3},i);
+  for(let c=1;c<=4;c++){let prev=c===1?"ingot"+i:"comp"+i+"_"+(c-1);let id="comp"+i+"_"+c;item(id,["","圧縮","超圧縮","極圧縮","無限圧縮"][c]+metals[i],"▣","smelt",i,"精錬・圧縮");recipe(id,"smelt",ITEMS[id].name,id,{[prev]:64},i)}
+}
+const RARES=["通常","珍品","希少","逸品","伝説","神話","幻"];
+const CHANCES=[85,12.5,2,.45,.049,.0009,.0001];
+const treasures=["琥珀の欠片","四つ葉の化石","蒼い星の欠片","王家の印章","夜明けの涙","時の結晶","無名の虹"];
+for(let i=1;i<7;i++)item("rare"+i,treasures[i],"✦","rare",i,"すべての作業から希少ドロップ",100*i*i);
+const CARD_SUB=["樹の精","眠る猫","小川の番人","月夜の鳥","灯火の妖精","古い時計","雲の旅人","夢見の竜","星の羊","白い狐","虹の蝶","秘密の王冠"];
+const CARD_IC=["🌳","🐈","🐟","🦉","🕯️","🕰️","☁️","🐉","🐑","🦊","🦋","👑"];
+const CARD_SER=["森の便り","水辺の記憶","空の図書館","月の標本室","星の旅路","古代の物語","幻の庭","工房の宝箱"];
+const CARD_IDS=[];
+for(let t=0;t<8;t++)for(let n=0;n<12;n++)for(let foil=0;foil<2;foil++){let id="card_"+t+"_"+n+"_"+foil;item(id,CARD_SER[t]+"・"+CARD_SUB[n]+(foil?" 〈箔〉":""),CARD_IC[n],"card",t,"カードパック");CARD_IDS.push(id)}
+const KEY="kotsukotsu-workshop-v1";
+const fresh=()=>({version:1,coins:30,rank:0,inventory:{},seen:{},museum:{},skills:Object.fromEntries(Object.keys(SK).map(k=>[k,{xp:0,count:0,master:{}}])),tasks:{},total:0,ordersDone:0,ach:{},log:[],orders:{},view:"home",settings:{},stats:{mistakes:0,rare:0}});
+let S=fresh(),saveError=false;
+try{let s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.version===1&&s.skills&&s.inventory)S=s}catch(e){}
+let view=SK[S.view]||["home","warehouse","museum","orders","rank","shop","records","settings"].includes(S.view)?S.view:"home";
+let filterText="",filterCat="all",bookCat="all",recipeTab="all",feedback="",feedbackError=false,timer;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveError=false}catch(e){saveError=true} }
+function go(v){view=v;S.view=v;filterText="";filterCat="all";recipeTab="all";feedback="";feedbackError=false;save();render();$("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"instant"})}
+function toggleMenu(){$("sidebar").classList.toggle("open")}
+function xpNeed(l){return Math.floor(12+9*l+1.8*l*l)}
+function levelData(k){let x=S.skills[k].xp,l=1;while(x>=xpNeed(l)&&l<999){x-=xpNeed(l);l++}return{l,x,need:xpNeed(l)}}
+function tierFor(k){let l=levelData(k).l;return LEVELS.reduce((a,n,i)=>l>=n?i:a,0)}
+function count(id){return S.inventory[id]||0}
+function add(id,n=1){if(!ITEMS[id]||n<=0)return;S.inventory[id]=(S.inventory[id]||0)+n;S.seen[id]=(S.seen[id]||0)+n}
+function take(id,n){if(count(id)<n)return false;S.inventory[id]-=n;return true}
+function can(inputs){return Object.entries(inputs).every(([id,n])=>count(id)>=n)}
+function inputText(inputs,owned=false){return Object.entries(inputs).map(([id,n])=>ITEMS[id].name+" "+(owned?fmt(count(id))+"/":"")+fmt(n)).join(" · ")}
+function log(msg){S.log.unshift(msg);S.log=S.log.slice(0,60)}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.add("hidden"),3500)}
+function setFeedback(msg,error=false){feedback=msg;feedbackError=error;let el=$("feedback");if(el){el.textContent=msg;el.className="message"+(error?" error":"")}}
+const rand=n=>Math.floor(Math.random()*n), pick=a=>a[rand(a.length)], shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function rareRoll(){let r=Math.random()*100,sum=0;for(let i=0;i<CHANCES.length;i++){sum+=CHANCES[i];if(r<sum)return i}return 6}
+function tiles(title,desc,labels,targets,ordered=false){return{type:"tiles",title,desc,labels,targets,ordered,done:[]}}
+function choice(title,desc,question,answers,correct,refs=[],spec=[]){return{type:"choice",title,desc,question,answers:shuffle(answers),correct,refs,spec}}
+function action(title,desc,button,icon){return{type:"action",title,desc,button,icon}}
+function targetGrid(title,desc,good,bad,num=3,ordered=false){let labels=shuffle([...Array.from({length:num},()=>good),...Array.from({length:9-num},()=>pick(bad))]);return tiles(title,desc,labels,labels.map((x,i)=>x===good?i:-1).filter(i=>i>=0),ordered)}
+function sequential(title,desc,icons){let order=shuffle(icons.map((x,i)=>i));return tiles(title,desc,order.map(i=>icons[i]),icons.map((x,i)=>order.indexOf(i)),true)}
+function collection(title,desc,icon,n=3){let labels=Array.from({length:n},(_,i)=>icon+" "+(i+1));return tiles(title,desc,labels,labels.map((_,i)=>i))}
+const colors=["赤褐","黒灰","銀白","黄金","青白","緑青","紫紺","虹色"];
+const marks=["○","△","□","◇","☆","⬡","十","月"];
+const shapes=["丸","三角","四角","六角","涙型","楕円","星型","葉型"];
+const cardRarity=["普通","良品","希少","箔"];
+function docFor(type,i){return type==="min"?[["色",colors[i%3]],["磁性",Math.floor(i/3)%2?"あり":"なし"],["条痕",["赤","黒","灰","黄"][Math.floor(i/6)%4]],["硬度",String(2+(i*3)%7)],["刻印",marks[i]]]:type==="plant"?[["葉",shapes[i%3]],["花色",colors[Math.floor(i/3)%3]],["葉脈",i%2?"網状":"平行"],["香り",["無臭","甘い","爽やか","辛い"][i%4]],["根",["直根","ひげ根"][i%2]]]:[["刻印",marks[i%3]],["材質",["土","石","青銅"][Math.floor(i/3)%3]],["縁",shapes[i]],["模様",colors[i]],["破片番号","R-"+(101+i)]]}
+function identify(type,i,tier,names,title){
+ let max=Math.min(8,Math.max(i+1,3+tier));let attrs=Math.min(5,2+Math.floor(tier/2)); // harder tiers require more checks
+ let shown=docFor(type,i).slice(0,attrs);
+ // at higher levels share some individual fields, all combined uniquely match
+ const ids=Array.from({length:max},(_,j)=>j);
+ let refs=ids.map(j=>({name:names[j],fields:docFor(type,j).slice(0,attrs)}));
+ return choice(title,"対象の記録と資料を照らし合わせてください。","一致する名称を選択",ids.map(j=>names[j]),names[i],refs,shown);
+}
+function matching(title,fields,opts,correct){
+ return choice(title,"作業票と候補の記録を照合してください。","条件に一致するもの",opts.map(o=>o.name),correct,opts,fields)
+}
+function qualityCheck(t,kind){
+ const attrs=[["寸法",["12 mm","14 mm","16 mm","18 mm"]],["形状",shapes.slice(0,5)],["刻印",marks],["仕上げ",["艶あり","艶なし","梨地"]],["品番",["K-101","K-102","K-103","K-104"]]];
+ const n=Math.min(5,2+Math.floor(t/2)),target=attrs.slice(0,n).map(([a,vs])=>[a,pick(vs)]);
+ let list=[target];for(let j=0;j<n;j++){let f=target.map(x=>[...x]);f[j][1]=pick(attrs[j][1].filter(x=>x!==f[j][1]));list.push(f)}
+ while(list.length<Math.min(8,3+t)){let f=target.map((x,j)=>[x[0],pick(attrs[j][1])]);if(!list.some(x=>JSON.stringify(x)===JSON.stringify(f)))list.push(f)}
+ let rows=shuffle(list).map((fields,i)=>({name:"部品 "+String.fromCharCode(65+i),fields}));let correct=rows.find(x=>x.fields===target);
+ return matching(kind,target,rows,correct.name)
+}
+function gatherTask(k,i){
+ let t=tierFor(k),steps=[],out={[k+i]:1},n=3+Math.floor(t/2),mark=marks[i];
+ if(k==="mine"){
+  steps.push(targetGrid("岩のひびを調べる","ひびの入った岩（⚡）だけを砕いてください。","⚡ ひび",["🪨 硬い岩","◼︎ 岩壁"],n));
+  if(t>=1)steps.push(sequential("鉱脈を切り出す","番号の小さい順に岩を割る。",Array.from({length:Math.min(6,3+t)},(_,j)=>"⛏️ "+(j+1))));
+  steps.push(collection("鉱石を拾う","露出した鉱石を一つずつ回収する。","🪨",2));out[k+i]=2;out.stone=1;
+  if(Math.random()<.65)out["unknown"+i]=1;if(Math.random()<.2)out["rough"+i]=1;if(Math.random()<.25)out.salt=1;
+ }else if(k==="wood"){
+  steps.push(targetGrid("枝払い","枝のある箇所を一つずつ切り取る。","🌿 枝",["🪵 幹","🍃 葉"],n));
+  steps.push(sequential("丸太を切り分ける","番号順に切れ目を入れる。",Array.from({length:3+Math.floor(t/2)},(_,j)=>"🪚 "+(j+1))));
+  if(t>=2)steps.push(qualityCheck(t,"木目と寸法を検品"));
+  steps.push(collection("木材を運ぶ","切り分けた丸太を一つずつ拾う。","🪵",2));out[k+i]=2;out.chip=1;
+ }else if(k==="fish"){
+  let bait=["虫","小魚","練り餌","果実"][i%4];steps.push(choice("エサを選ぶ","釣り場の記録から対象魚の好むエサを選択。",materials.fish[i],["虫","小魚","練り餌","果実"],bait,materials.fish.slice(0,Math.max(i+1,4)).map((x,j)=>({name:x,fields:[["好むエサ",["虫","小魚","練り餌","果実"][j%4]]]}))));
+  steps.push(targetGrid("水面を観察","魚影の目印 "+mark+" を順に探す。","〰 "+mark,marks.filter(m=>m!==mark).map(m=>"〰 "+m),n));
+  steps.push(sequential("糸を巻き取る","番号の順番にゆっくり巻く。時間制限なし。",Array.from({length:3+Math.floor(t/2)},(_,j)=>"🎣 "+(j+1))));
+  steps.push(collection("魚を取り込む","網に入った魚を回収する。","🐟",2));out[k+i]=2;
+ }else if(k==="herb"){
+  steps.push(identify("plant",i,t,materials.herb,"植物資料を確認"));
+  steps.push(targetGrid("目当ての葉を採る","指定された葉の印「"+mark+"」をすべて摘む。","🌿 "+mark,marks.filter(m=>m!==mark).map(m=>"🍃 "+m),n));out[k+i]=n;out.fiber=2;
+  if(t>=2)steps.push(qualityCheck(t,"葉の状態を検品"));
+ }else if(k==="farm"){
+  steps.push(targetGrid("畑を整える","石（🪨）がある場所を取り除く。","🪨 石",["🟫 土","🌱 畝"],n));
+  steps.push(sequential("種まき","畝の番号順に植える。",Array.from({length:n},(_,j)=>"🌱 "+(j+1))));
+  if(t>=1)steps.push(collection("水やり","株ごとに水を与える。","💧",n));
+  steps.push(collection("収穫","実った作物を摘み取る。",i===1?"☁️":"🌾",n));out[k+i]=n;out.fiber=1;
+ }else if(k==="arch"){
+  steps.push(targetGrid("発掘面のブラッシング","破片が覗く場所の土を払う。","🟤 土＋破片",["🟫 土","🪨 石"],n));
+  steps.push(identify("relic",i,t,materials.arch,"遺物資料を照合"));
+  steps.push(collection("破片を採取","出てきた破片を慎重に取り出す。","🏺",3));out[k+i]=3;out.dirt=1;if(Math.random()<.4)out["unknown"+i]=1;
+ }
+ return{label:materials[k][i],icon:icons[k],tier:i,steps,out,inputs:{},key:k+i};
+}
+function recipeTask(r){
+ let k=r.skill,t=tierFor(k),i=r.tier,steps=[],out={[r.out]:r.qty},inputs=r.inputs;let ingredientNames=Object.keys(inputs).map(x=>ITEMS[x].name);
+ if(r.id.startsWith("comp")){
+   steps.push(sequential("圧縮機へセット","64個分の素材を8つの束に分け、番号順に詰める。",Array.from({length:8},(_,j)=>"▰ "+(j+1))));
+   steps.push(action("圧縮","素材の束を圧縮する。","圧縮レバーを引く","▣"));
+   steps.push(collection("圧縮品を回収","完成品を取り出す。","▣",1))
+ }else if(k==="smelt"){
+   steps.push(collection("原料を炉に投入","鉱石を一つずつ炉に入れる。","🪨",3));
+   let temps=["低温","中温","高温","超高温"],temp=temps[i%4];
+   steps.push(choice("炉の温度を設定","精錬資料で指定された温度を選択。",metals[i],temps,temp,metals.slice(0,Math.max(i+1,4)).map((x,j)=>({name:x,fields:[["指定温度",temps[j%4]]]}))));
+   if(t>=1)steps.push(targetGrid("不純物を除去","不純物（黒い印）をすべて取り除く。","● 不純物",["♨ 溶湯","○ 金属"],3+Math.floor(t/2)));
+   steps.push(action("鋳型に流し込む","溶けた金属を鋳型へ。","鋳造する","🔥"));
+   steps.push(collection("完成品を取り出す","冷えたインゴットを取り出す。","▰",1));
+ }else if(k==="smith"){
+   steps.push(qualityCheck(t,"図面と金属部品を照合"));
+   steps.push(sequential("金属を成形","刻印番号に沿ってハンマーを打つ。",Array.from({length:3+Math.floor(t/2)},(_,j)=>"🔨 "+(j+1))));
+   if(t>=1)steps.push(qualityCheck(t,"最終寸法を確認"));
+   steps.push(action("仕上げ","金具の縁を磨く。","金具を仕上げる","⚙️"));
+ }else if(k==="carp"){
+   steps.push(qualityCheck(t,"木取り図と材木を照合"));
+   steps.push(sequential("切断","切断線を番号順に選ぶ。",Array.from({length:3+Math.floor(t/2)},(_,j)=>"🪚 "+(j+1))));
+   if(r.id.startsWith("furn")||t>=1)steps.push(sequential("組み立て","部品の番号順に組む。",["▤ 1","▤ 2","⚙️ 3","▤ 4"]));
+   steps.push(collection("製品を回収","加工が済んだ製品を拾う。",ITEMS[r.out].icon,r.qty));
+ }else if(k==="sew"){
+   steps.push(qualityCheck(t,"型紙と生地を照合"));
+   steps.push(sequential("生地を裁つ","番号順に裁断線を選択。",Array.from({length:3+Math.floor(t/2)},(_,j)=>"✂️ "+(j+1))));
+   steps.push(sequential("縫い合わせる","縫い目を順番に選ぶ。",["🪡 1","🪡 2","🪡 3","🪡 4"]));
+   if(t>=2)steps.push(qualityCheck(t,"縫製品の規格を検査"));
+ }else if(k==="cook"||k==="alchemy"){
+   const isCook=k==="cook";
+   let all=Object.keys(ITEMS).filter(x=>isCook?["fish","farm","herb"].includes(ITEMS[x].cat):["herb","farm","gem"].includes(ITEMS[x].cat)).map(x=>ITEMS[x].name);
+   steps.push(choice(isCook?"食材を選ぶ":"薬材を選ぶ","作業票の最初の材料と同じものを選択。","最初の材料",shuffle([...new Set([ingredientNames[0],...shuffle(all.filter(x=>x!==ingredientNames[0])).slice(0,Math.min(7,3+t))])]),ingredientNames[0],[{name:r.name,fields:Object.entries(inputs).map(([id,n])=>[ITEMS[id].name,n+"個"])}]));
+   steps.push(sequential("分量を計って投入","レシピの番号順に一つずつ入れる。",Object.entries(inputs).flatMap(([id,n])=>Array.from({length:n},()=>ITEMS[id].icon)).map((x,j)=>x+" "+(j+1))));
+   if(t>=1)steps.push(qualityCheck(t,isCook?"調理条件の照合":"薬液の規格照合"));
+   steps.push(sequential(isCook?"混ぜて調理":"調合する","手順番号の順に作業する。",["① 混ぜる","② "+(isCook?"加熱":"溶かす"),"③ "+(isCook?"盛り付け":"ろ過")]));
+ }else if(k==="gem"){
+   steps.push(targetGrid("原石を洗浄","泥の付いた面をすべて磨いてきれいにする。","🟤 泥",["🔸 清潔","💎 輝き"],3+Math.floor(t/2)));
+   steps.push(qualityCheck(t,"研磨指示書を確認"));
+   steps.push(sequential("研磨","面番号の順に原石を研磨する。",Array.from({length:4+Math.floor(t/2)},(_,j)=>"💎 "+(j+1))));
+   if(t>=2)steps.push(qualityCheck(t,"仕上げの外観検査"));
+ }else if(k==="arch"){
+   steps.push(identify("relic",i,t,materials.arch,"復元対象を照合"));
+   steps.push(sequential("破片を組み合わせる","破片番号に沿って接合していく。",["🏺 1","🏺 2","🏺 3"]));
+   steps.push(targetGrid("修復面の洗浄","汚れた面をすべて清掃する。","🟤 汚れ",["🏺 清潔","◻︎ 台"],3+Math.floor(t/2)));
+ }
+ return{label:r.name,icon:ITEMS[r.out].icon,tier:i,steps,out,inputs,key:r.id}
+}
+function appraisalTask(i){
+ let t=tierFor("appraise");
+ let steps=[targetGrid("標本を洗浄","汚れがついた面をすべて拭き取る。","🟤 泥",["🔸 清潔","◻︎ 台"],3+Math.floor(t/2))];
+ steps.push(identify("min",i,t,gems,"鉱物図鑑と照合"));
+ if(t>=1)steps.push(qualityCheck(t,"標本台帳を照合"));
+ if(t>=3){
+  let trueDoc=docFor("min",i),fields=trueDoc.slice(1,5),bad=rand(fields.length),report=fields.map(([a,b],j)=>[a,j===bad?(docFor("min",(i+1)%8).find(x=>x[0]===a)?.[1]!==b?docFor("min",(i+1)%8).find(x=>x[0]===a)[1]:docFor("min",(i+3)%8).find(x=>x[0]===a)?.[1]!==b?docFor("min",(i+3)%8).find(x=>x[0]===a)[1]:b==="なし"?"あり":"未記録"):b]);
+  steps.push(choice("鑑定記録の訂正","申告書に一箇所だけ誤記がある。正しい標本資料と見比べる。","誤記の項目を選ぶ",fields.map(x=>x[0]),fields[bad][0],[{name:"正しい標本資料",fields}],report));
+ }
+ steps.push(action("鑑定結果を登録","標本を保管用の箱に入れる。","鑑定結果を登録","🔎"));
+ return{label:ITEMS["unknown"+i].name,icon:"🔎",tier:i,steps,out:{["rough"+i]:1},inputs:{["unknown"+i]:1},key:"appraise"+i}
+}
+function sortTask(){
+ let t=tierFor("sort"),steps=[],n=3+Math.min(6,t),types=[["🔴","赤"],["🔵","青"],["🟢","緑"],["🟡","黄"],["🟣","紫"]].slice(0,Math.min(5,3+t));
+ for(let j=0;j<n;j++){
+  let c=pick(types),shape=pick(shapes.slice(0,4)),mark=pick(marks),spec=[["色",c[1]]],refs=types.map(([sym,name],i)=>({name:sym+" "+name+"箱",fields:[["色",name]]}));
+  let correct=c[0]+" "+c[1]+"箱";
+  if(t>=1){
+   let attrs=[["色",types.map(a=>a[1])],["形",shapes.slice(0,4)],["刻印",marks],["規格",["10 mm","12 mm","14 mm","16 mm"]],["表面",["滑らか","粗い","縞あり"]]];
+   let size=Math.min(5,2+Math.floor(t/2));attrs=attrs.slice(0,size);
+   let target=attrs.map(([label,vals])=>[label,pick(vals)]),variants=[target];
+   for(let j=0;j<size;j++){let v=target.map(x=>[...x]);v[j][1]=pick(attrs[j][1].filter(x=>x!==v[j][1]));variants.push(v)}
+   while(variants.length<Math.min(9,4+t)){let v=attrs.map(([label,vals])=>[label,pick(vals)]);if(!variants.some(x=>JSON.stringify(x)===JSON.stringify(v)))variants.push(v)}
+   refs=shuffle(variants).map((fields,i)=>({name:"箱 "+(i+1),fields}));spec=target;correct=refs.find(x=>x.fields===target).name;
+  }
+  steps.push(matching("仕分け "+(j+1)+" / "+n,spec,refs,correct))
+ }
+ if(t>=2)steps.push(sequential("箱のラベルを封印","番号順にラベルを貼る。",["📦 1","📦 2","📦 3"]));
+ steps.push(action("出荷箱にまとめる","分類された箱を台帳に登録。","仕分け完了","📦"));
+ return{label:"支給品の仕分け",icon:"📦",tier:t,steps,out:{ticket:2+Math.floor(t/2)},inputs:{},key:"sort"+t}
+}
+function cardTask(t){
+ let steps=[action("包装を開ける","パックの封を切る。","封を切る","📦")],out={};
+ for(let j=0;j<5;j++){let roll=Math.random(),n=roll<.001?11:roll<.015?10:roll<.06?9:roll<.2?8:rand(8);let foil=Math.random()<.025?1:0;
+ let id="card_"+t+"_"+n+"_"+foil;out[id]=(out[id]||0)+1;
+ steps.push({type:"card",title:"カード "+(j+1)+" / 5",desc:"カードを一枚ずつめくって収録する。",id,revealed:false});
+ }
+ return{label:CARD_SER[t]+" パック",icon:"🃏",tier:t,steps,out,inputs:{box:1},key:"pack"+t}
+}
+const RANKS=[
+ {name:"見習い",req:[]},
+ {name:"小さな工房",req:[["採掘 Lv.2",()=>levelData("mine").l>=2],["採集 Lv.2",()=>levelData("herb").l>=2],["仕分けを3回完了",()=>S.skills.sort.count>=3],["納品を3回",()=>S.ordersDone>=3]]},
+ {name:"町の工房",req:[["生産スキルを4種類 Lv.3",()=>Object.keys(SK).filter(k=>SK[k][2]==="生産"&&levelData(k).l>=3).length>=4],["鑑定を15個完了",()=>S.skills.appraise.count>=15],["図鑑60種",()=>Object.keys(S.seen).length>=60],["納品を15回",()=>S.ordersDone>=15]]},
+ {name:"専門工房",req:[["全16スキル Lv.5",()=>Object.keys(SK).every(k=>levelData(k).l>=5)],["博物館30種",()=>Object.keys(S.museum).length>=30],["納品50回",()=>S.ordersDone>=50],["圧縮銅を作る",()=>!!S.seen.comp0_1]]},
+ {name:"大工房",req:[["全16スキル Lv.10",()=>Object.keys(SK).every(k=>levelData(k).l>=10)],["図鑑200種",()=>Object.keys(S.seen).length>=200],["作業1,000回",()=>S.total>=1000],["納品100回",()=>S.ordersDone>=100]]},
+ {name:"伝承工房",req:[["全16スキル Lv.25",()=>Object.keys(SK).every(k=>levelData(k).l>=25)],["博物館150種",()=>Object.keys(S.museum).length>=150],["作業10,000回",()=>S.total>=10000],["超圧縮銅を作る",()=>!!S.seen.comp0_2]]},
+ {name:"星界工房",req:[["全16スキル Lv.60",()=>Object.keys(SK).every(k=>levelData(k).l>=60)],["カード100種",()=>CARD_IDS.filter(id=>S.seen[id]).length>=100],["納品1,000回",()=>S.ordersDone>=1000],["作業100,000回",()=>S.total>=100000]]}
+];
+const QUAL=[1,10,50,100,500,1000,10000,100000,1000000],QNAME=["初心者","見習い","初級","中級","上級","熟練","特級","達人","匠"];
+function qualification(k){let n=S.skills[k].count,i=QUAL.reduce((a,x,j)=>n>=x?j:a,0);return QNAME[i]}
+function maybeRank(){while(S.rank<RANKS.length-1&&RANKS[S.rank+1].req.every(x=>x[1]())){S.rank++;S.coins+=100*S.rank;add("box",S.rank);log("工房ランク昇格："+RANKS[S.rank].name);toast("工房ランク昇格！ "+RANKS[S.rank].name)}}
+function begin(k,kind,id){
+ if(S.tasks[k])return;
+ let task;
+ if(kind==="gather"&&GATHER[k]&&Number(id)<=tierFor(k))task=gatherTask(k,Number(id));
+ if(kind==="recipe"&&REC[id]&&REC[id].skill===k&&REC[id].tier<=tierFor(k))task=recipeTask(REC[id]);
+ if(kind==="appraise"&&k==="appraise"&&Number(id)<=tierFor(k))task=appraisalTask(Number(id));
+ if(kind==="sort"&&k==="sort")task=sortTask();
+ if(kind==="card"&&k==="card"&&Number(id)<=tierFor(k))task=cardTask(Number(id));
+ if(!task||!can(task.inputs))return;
+ Object.entries(task.inputs).forEach(([id,n])=>take(id,n));task.index=0;task.started=Date.now();S.tasks[k]=task;feedback="";feedbackError=false;save();render();
+}
+function stop(k){let t=S.tasks[k];if(!t)return;if(!confirm("作業を取り消しますか？ 投入した素材はすべて戻ります。"))return;Object.entries(t.inputs).forEach(([id,n])=>S.inventory[id]=count(id)+n);delete S.tasks[k];feedback="";save();render()}
+function current(k){let t=S.tasks[k];return t&&t.steps[t.index]}
+function wrong(msg){S.stats.mistakes++;save();setFeedback(msg,true)}
+function tileClick(k,i){let s=current(k);if(!s||s.type!=="tiles"||s.done.includes(i))return;if(!s.targets.includes(i)||s.ordered&&s.targets[s.done.length]!==i){wrong("作業票を確認してみよう。やり直せます。");return}s.done.push(i);if(s.done.length===s.targets.length)advance(k);else{feedback="";feedbackError=false;save();renderTaskOnly(k)}}
+function answer(k,i){let s=current(k);if(!s||s.type!=="choice")return;if(s.answers[i]!==s.correct){wrong("一致していません。資料を見直して、もう一度選択できます。");return}advance(k)}
+function doAction(k){let s=current(k);if(s&&s.type==="action")advance(k)}
+function flip(k){let s=current(k);if(!s||s.type!=="card")return;if(!s.revealed){s.revealed=true;save();renderTaskOnly(k)}else advance(k)}
+function advance(k){let t=S.tasks[k];if(!t)return;t.index++;feedback="";feedbackError=false;if(t.index>=t.steps.length){finish(k);return}save();renderTaskOnly(k)}
+function finish(k){
+ let t=S.tasks[k];if(!t)return;let oldL=levelData(k).l,oldQ=qualification(k);Object.entries(t.out).forEach(([id,n])=>add(id,n));let rr=rareRoll();if(rr){add("rare"+rr);S.stats.rare++;log("希少品："+ITEMS["rare"+rr].name+"（"+RARES[rr]+"）")}
+ const earn=6+t.tier*3+Math.floor(t.steps.length/3);let xp=9+t.tier*6+t.steps.length*2;S.coins+=earn;let sk=S.skills[k];sk.xp+=xp;sk.count++;sk.master[t.key]=(sk.master[t.key]||0)+1;S.total++;delete S.tasks[k];let result=Object.entries(t.out).map(([id,n])=>ITEMS[id].name+" ×"+n).join("、");log(SK[k][0]+"："+result+"（+"+xp+" XP）");feedback="";save();maybeRank();save();render();let extras=(levelData(k).l>oldL?" / Lv."+levelData(k).l+" 到達！":"")+(qualification(k)!==oldQ?" / 資格："+qualification(k):"")+(rr?" / "+RARES[rr]+"："+ITEMS["rare"+rr].name:"");toast(result+"　+"+xp+" XP"+extras);
+}
+function renderTaskOnly(k){let el=$("taskzone");if(el)el.innerHTML=taskHtml(k);else render()}
+function taskHtml(k){
+ let t=S.tasks[k],s=current(k);if(!t||!s)return "";
+ let body="";
+ if(s.type==="tiles"){
+  body='<div class="workarea"><div class="tiles">'+s.labels.map((label,i)=>{let split=label.split(" ");return '<button class="tile '+(s.done.includes(i)?"cleared":"")+'" '+(s.done.includes(i)?"disabled":"")+' onclick="tileClick(\''+k+'\','+i+')">'+esc(s.done.includes(i)?"✓":split[0])+'<small>'+esc(s.done.includes(i)?"完了":split.slice(1).join(" "))+'</small></button>'}).join("")+'</div><div class="row between small muted" style="margin-top:12px"><span>'+s.done.length+" / "+s.targets.length+' 箇所完了</span><span>'+ (s.ordered?"番号順":"順不同")+'</span></div></div>';
+ }else if(s.type==="choice"){
+  let target=s.spec.length?'<div class="doc"><strong>作業対象・作業票</strong>'+fieldsHtml(s.spec)+'</div>':"";
+  let references=s.refs.length?'<div><details open><summary><b>参照資料</b> <span class="small muted">('+s.refs.length+'件)</span></summary><div class="reference" style="margin-top:8px">'+s.refs.map(r=>'<div class="ref"><b>'+esc(r.name)+'</b><div class="small muted">'+r.fields.map(([a,b])=>esc(a)+"："+esc(b)).join("　/　")+'</div></div>').join("")+'</div></details></div>':"";
+  body=(target&&references?'<div class="comparegrid">'+target+references+'</div>':target+references)+'<div class="row between" style="margin:12px 0 6px"><b>'+esc(s.question)+'</b><span class="small muted">一つ選択</span></div><div class="answers">'+s.answers.map((x,i)=>'<button class="btn" onclick="answer(\''+k+'\','+i+')">'+esc(x)+'</button>').join("")+'</div>';
+ }else if(s.type==="action"){
+  body='<div class="workarea" style="text-align:center"><div style="font-size:58px;margin:5px 0 15px">'+esc(s.icon)+'</div><button class="btn primary wide" onclick="doAction(\''+k+'\')">'+esc(s.button)+'</button></div>';
+ }else if(s.type==="card"){
+  let it=ITEMS[s.id];body='<div class="workarea"><div class="cardface">'+(s.revealed?'<div class="symbol">'+it.icon+'</div><b>'+esc(it.name)+'</b><div class="small">'+(s.id.endsWith("_1")?"✦ 箔押し":"通常版")+'</div>':'<div class="symbol">❖</div><b>未公開カード</b>')+'</div><button class="btn primary wide" style="margin-top:12px" onclick="flip(\''+k+'\')">'+(s.revealed?"収録して次へ":"カードをめくる")+'</button></div>';
+ }
+ return '<div class="panel"><div class="row between"><span class="chip green">作業中</span><span class="small muted">'+(t.index+1)+" / "+t.steps.length+' 工程</span></div><div class="steps">'+t.steps.map((_,i)=>'<span class="'+(i<t.index?"done":i===t.index?"now":"")+'"></span>').join("")+'</div><div class="row"><span class="taskicon">'+esc(t.icon)+'</span><div><h2 class="work-title">'+esc(s.title)+'</h2><div class="muted small">'+esc(t.label)+'</div></div></div><p>'+esc(s.desc)+'</p>'+body+'<div id="feedback" class="message'+(feedbackError?" error":"")+'">'+esc(feedback)+'</div><div class="hr"></div><div class="row between wrap"><span class="small muted">途中保存済み · 他の作業へ移動可</span><button class="btn ghost danger" onclick="stop(\''+k+'\')">作業を取り消す</button></div></div>';
+}
+function fieldsHtml(fields){return '<dl>'+fields.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join("")+'</dl>'}
+function heading(title,desc="",right=""){return '<div class="heading"><div><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</div>'+right+'</div>'}
+function skillBar(k){let d=levelData(k);return '<div class="row between"><b>Lv. '+d.l+'</b><span class="small muted">'+fmt(d.x)+' / '+fmt(d.need)+' XP</span></div><div class="bar"><i style="width:'+Math.min(100,d.x/d.need*100)+'%"></i></div>'}
+function opt(k,kind,id,name,ico,tier,desc,enabled=true){let locked=tier>tierFor(k);return '<button class="option" '+(locked||!enabled||S.tasks[k]?"disabled":"")+' onclick="begin(\''+k+'\',\''+kind+'\',\''+id+'\')"><span class="ico">'+ico+'</span><span class="name">'+esc(name)+'</span><span class="foot">'+esc(desc)+'</span><span class="small '+(locked||!enabled?"danger":"muted")+'">'+(locked?"🔒 Lv."+LEVELS[tier]:!enabled?"素材不足":"Lv."+LEVELS[tier])+'</span></button>'}
+function skillPage(k){
+ let sk=SK[k],t=tierFor(k),task=S.tasks[k],opts=[],d=levelData(k),rlist=Object.values(REC).filter(r=>r.skill===k);let next=LEVELS[t+1];
+ if(GATHER[k])opts.push(...GATHER[k].map((id,i)=>opt(k,"gather",i,ITEMS[id].name,ITEMS[id].icon,i,"熟練 "+fmt(S.skills[k].master[k+i]||0)+" 回")));
+ if(k==="appraise")opts.push(...gems.map((n,i)=>opt(k,"appraise",i,ITEMS["unknown"+i].name,"🔎",i,"所持 "+fmt(count("unknown"+i)),count("unknown"+i)>0)));
+ if(k==="sort")opts.push(opt(k,"sort","0","支給品の仕分け","📦",0,"支給品なので素材不要"));
+ if(k==="card")opts.push(...CARD_SER.map((n,i)=>opt(k,"card",i,n+" パック","🃏",i,"未開封パック ×1（所持 "+count("box")+"）",count("box")>0)));
+ if(rlist.length){let rs=rlist.filter(r=>recipeTab==="all"||recipeTab==="available"&&r.tier<=t||recipeTab==="craftable"&&r.tier<=t&&can(r.inputs));opts.push(...rs.map(r=>opt(k,"recipe",r.id,r.name,ITEMS[r.out].icon,r.tier,inputText(r.inputs,true),can(r.inputs))))}
+ let nextInfo=next?"次の難易度・素材解禁：Lv."+next:"全素材解禁済み";
+ let progress='<div class="panel"><div class="row between"><h3>職人記録</h3><span class="chip green">'+qualification(k)+'</span></div>'+skillBar(k)+'<div class="hr"></div><div class="row between"><span class="muted small">累計完了</span><b>'+fmt(S.skills[k].count)+' 回</b></div><div class="row between"><span class="muted small">作業難易度</span><b>'+TIER[t]+'</b></div><div class="notice" style="margin-top:12px">'+nextInfo+'<br>難易度は作業票・工程の増加で変化します。</div></div>';
+ let source=k==="appraise"?"標本は採掘・考古学から獲得。":k==="gem"?"原石は鑑定や採掘で獲得。":k==="card"?"パックは雑貨店で購入、またはランク報酬で獲得。":k==="arch"?"発掘で得た破片を復元できます。":"";
+ return heading(sk[1]+" "+sk[0],sk[3],'<span class="chip">Lv. '+d.l+'</span>')+'<div class="workgrid"><div class="stack"><div id="taskzone">'+(task?taskHtml(k):'<div class="panel"><div class="row between"><h2>作業を選ぶ</h2>'+ (k==="card"?'<button class="btn" onclick="go(\'shop\')">雑貨店</button>':"")+'</div>'+(source?'<p class="small muted">'+source+'</p>':"")+(rlist.length?'<div class="filter"><select class="input" onchange="recipeTab=this.value;render()"><option value="all" '+(recipeTab==="all"?"selected":"")+'>すべての作業</option><option value="available" '+(recipeTab==="available"?"selected":"")+'>解禁済み</option><option value="craftable" '+(recipeTab==="craftable"?"selected":"")+'>素材が足りる (生産)</option></select></div>':"")+'<div class="cards">'+(opts.join("")||'<div class="empty">選択できる作業がありません。</div>')+'</div></div>')+'</div></div><div class="stack">'+progress+'<div class="panel"><h3>最近の作業</h3>'+recent(k,6)+'</div></div></div>';
+}
+function recent(k,n){let l=S.log.filter(s=>!k||s.startsWith(SK[k][0]+"：")).slice(0,n);return l.length?'<ul class="log">'+l.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<div class="empty small">まだ記録はありません。</div>'}
+const BASIC_ORDERS=[
+ ["採掘資材",{stone:4,mine0:4}],["木材の補充",{wood0:4,chip:2}],["食堂の朝便",{fish0:4,farm0:3}],["薬草の買い付け",{herb0:6,fiber:3}],["鍛冶屋の注文",{ingot0:2}],["建具職人の依頼",{board0:4}],["縫製店の注文",{cloth0:2}],["食堂の煮込み",{meal0:2}],["調合所の納品",{potion0:2}],["宝飾店の展示品",{polish0:2}],["遺物収蔵依頼",{relic0:1}],["家具店の小箱",{furn0:1}],["金具の補充",{part0:2}],["小物店の袋",{wear0:2}]
+];
+const ORDERS={};function order(id,name,inputs,tier=0,once=false){let volume=Object.values(inputs).reduce((a,b)=>a+b,0);ORDERS[id]={id,name,inputs,tier,once,reward:Math.max(16,Object.entries(inputs).reduce((a,[id,n])=>a+ITEMS[id].price*n,0)*2+8),volume}}
+BASIC_ORDERS.forEach(([n,i],j)=>order("o"+j,n,i));
+for(let t=1;t<8;t++){
+ order("metal"+t,metals[t]+"鍛冶組合",{["ingot"+t]:3,["part"+t]:2},t);
+ order("craft"+t,woods[t]+"家具店",{["furn"+t]:2,["wear"+t]:2},t);
+ order("food"+t,"料理研究会・"+TIER[t],{["meal"+t]:3,["potion"+t]:2},t);
+ order("museum"+t,"調査団・"+TIER[t],{["relic"+t]:1,["polish"+t]:2},t);
+}
+for(let t=0;t<8;t++)for(let c=1;c<=4;c++)order("grand"+t+"_"+c,ITEMS["comp"+t+"_"+c].name+"の大依頼",{["comp"+t+"_"+c]:1},t,true);
+function dailyOrders(){
+ if(!S.daily)S.daily={};
+ const date=new Date(),day=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+ if(!S.daily[day]){let choices=shuffle(Object.values(ORDERS).filter(o=>!o.once&&!o.daily&&unlockedOrder(o))).slice(0,3);S.daily[day]=choices.map((o,i)=>({...o,id:"day_"+day+"_"+i,name:o.name+"（"+day+"）",once:true,daily:true,reward:Math.ceil(o.reward*1.5)}));save()}
+ for(let os of Object.values(S.daily))for(let o of os)ORDERS[o.id]=o;
+}
+function unlockedOrder(o){return o.tier===0||Object.values(o.inputs).length&&Object.keys(o.inputs).every(id=>S.seen[id]||ITEMS[id].tier<=Math.max(...Object.keys(SK).map(tierFor)))}
+function startOrder(id){let o=ORDERS[id];if(!o||S.orderTask||!unlockedOrder(o)||!can(o.inputs)||o.once&&S.orders[id])return;Object.entries(o.inputs).forEach(([id,n])=>take(id,n));let pending=Object.entries(o.inputs).flatMap(([id,n])=>Array.from({length:n},()=>id));
+ S.orderTask={id,pending,index:0,choices:orderChoices(pending[0])};save();feedback="";render()}
+function orderChoices(id){let it=ITEMS[id],pool=Object.values(ITEMS).filter(x=>x.id!==id&&x.cat===it.cat&&x.cat!=="card");return shuffle([id,...shuffle(pool).slice(0,4).map(x=>x.id)]);}
+function packOrder(id){let t=S.orderTask;if(!t)return;if(id!==t.pending[t.index]){wrong("注文書の品名を確認してください。");return}t.index++;feedback="";feedbackError=false;if(t.index===t.pending.length){let o=ORDERS[t.id];S.coins+=o.reward;S.ordersDone++;S.orders[t.id]=(S.orders[t.id]||0)+1;add("ticket",o.once?5:1);log("納品："+o.name+"（+"+fmt(o.reward)+" コイン）");delete S.orderTask;maybeRank();save();render();toast("納品完了！ +"+fmt(o.reward)+" コイン");return}t.choices=orderChoices(t.pending[t.index]);save();render()}
+function cancelOrder(){let t=S.orderTask;if(!t||!confirm("梱包を取り消して素材を倉庫に戻しますか？"))return;Object.entries(ORDERS[t.id].inputs).forEach(([id,n])=>S.inventory[id]=count(id)+n);delete S.orderTask;feedback="";save();render()}
+function ordersPage(){
+ dailyOrders();let t=S.orderTask,html="";
+ if(t){let o=ORDERS[t.id],id=t.pending[t.index],packed=t.pending.slice(0,t.index);html='<div class="panel"><div class="row between"><h2>📦 '+esc(o.name)+'</h2><span class="chip green">'+t.index+' / '+t.pending.length+' 個</span></div><div class="bar"><i style="width:'+(t.index/t.pending.length*100)+'%"></i></div><div class="doc" style="margin:14px 0"><strong>注文書</strong>'+fieldsHtml(Object.entries(o.inputs).map(([id,n])=>[ITEMS[id].name,packed.filter(x=>x===id).length+" / "+n+" 個"]))+'</div><b>現在の指定：'+esc(ITEMS[id].name)+'</b><div class="answers">'+t.choices.map(id=>'<button class="btn" onclick="packOrder(\''+id+'\')">'+ITEMS[id].icon+" "+esc(ITEMS[id].name)+'</button>').join("")+'</div><div id="feedback" class="message'+(feedbackError?" error":"")+'">'+esc(feedback)+'</div><button class="btn ghost danger" onclick="cancelOrder()">梱包を取り消す</button></div>'}
+ let ready=Object.values(ORDERS).filter(o=>unlockedOrder(o)&&(!o.once||!S.orders[o.id]));if(filterCat==="ready")ready=ready.filter(o=>can(o.inputs));if(filterCat==="grand")ready=ready.filter(o=>o.once&&!o.daily);if(filterCat==="daily")ready=ready.filter(o=>o.daily);
+ let list=ready.map(o=>'<div class="panel"><div class="row between"><span class="chip">'+(o.daily?"日替わり・期限なし":o.once?"大型・一度限り":"繰り返し依頼")+'</span><span class="small muted">'+(S.orders[o.id]||0)+' 回完了</span></div><h3 style="margin-top:10px">'+esc(o.name)+'</h3><div class="small">'+esc(inputText(o.inputs,true))+'</div><div class="row between" style="margin-top:12px"><b>🪙 '+fmt(o.reward)+'</b><button class="btn primary" '+(!can(o.inputs)||t?"disabled":"")+' onclick="startOrder(\''+o.id+'\')">'+(can(o.inputs)?"梱包する":"素材不足")+'</button></div></div>').join("");
+ return heading("📜 納品依頼","期限なし。日替わり依頼も追加されるだけで消えません。",'<span class="chip">累計 '+fmt(S.ordersDone)+' 件</span>')+'<div class="stack">'+html+'<div class="filter"><select class="input" onchange="filterCat=this.value;render()"><option value="all" '+(filterCat==="all"?"selected":"")+'>依頼一覧</option><option value="ready" '+(filterCat==="ready"?"selected":"")+'>納品可能</option><option value="grand" '+(filterCat==="grand"?"selected":"")+'>大型依頼</option><option value="daily" '+(filterCat==="daily"?"selected":"")+'>日替わり（期限なし）</option></select></div><div class="grid">'+(list||'<div class="panel empty">条件に一致する依頼はありません。</div>')+'</div></div>';
+}
+function totalOwned(){return Object.values(S.inventory).reduce((a,b)=>a+b,0)}
+function homePage(){
+ let taskKeys=Object.keys(S.tasks);let next=RANKS[S.rank+1];return heading("工房へようこそ","今日は、どんな手しごとをしよう。")+
+ '<div class="stack"><div class="panel rank"><div class="row between wrap"><div><span class="small muted">現在の工房ランク</span><h2 style="font-size:23px;margin-top:3px">'+RANKS[S.rank].name+'</h2></div><button class="btn" onclick="go(\'rank\')">昇格条件を見る</button></div>'+(next?'<div class="bar"><i style="width:'+(100*next.req.filter(x=>x[1]()).length/next.req.length)+'%"></i></div><div class="small muted" style="margin-top:5px">次のランク：'+next.name+' · '+next.req.filter(x=>x[1]()).length+' / '+next.req.length+'</div>':"")+'</div>'+
+ '<div class="grid"><div class="stat"><small>作業完了</small><b>'+fmt(S.total)+'</b>回</div><div class="stat"><small>素材図鑑</small><b>'+fmt(Object.keys(S.seen).length)+' / '+Object.keys(ITEMS).length+'</b>種類</div><div class="stat"><small>納品完了</small><b>'+fmt(S.ordersDone)+'</b>件</div><div class="stat"><small>博物館</small><b>'+fmt(Object.keys(S.museum).length)+'</b>展示</div></div>'+
+ (taskKeys.length||S.orderTask?'<div class="panel"><h2>途中の作業</h2><div class="cards">'+taskKeys.map(k=>'<button class="option" onclick="go(\''+k+'\')"><span class="ico">'+SK[k][1]+'</span><b>'+esc(S.tasks[k].label)+'</b><span class="foot">'+(S.tasks[k].index+1)+' / '+S.tasks[k].steps.length+' 工程</span></button>').join("")+(S.orderTask?'<button class="option" onclick="go(\'orders\')">📦 梱包を再開</button>':"")+'</div></div>':"")+
+ '<div class="panel"><h2>作業場</h2><div class="cards">'+Object.entries(SK).map(([k,s])=>'<button class="option" onclick="go(\''+k+'\')"><span class="ico">'+s[1]+'</span><span class="name">'+s[0]+'</span><div class="row between small muted"><span>Lv. '+levelData(k).l+'</span><span>'+fmt(S.skills[k].count)+' 回</span></div><div class="bar"><i style="width:'+(100*levelData(k).x/levelData(k).need)+'%"></i></div></button>').join("")+'</div></div><div class="panel"><h2>最近の記録</h2>'+recent(null,7)+'</div></div>';
+}
+function catName(k){return SK[k]?SK[k][0]:({rare:"希少品",other:"その他"})[k]||k}
+function filterItems(all){return all.filter(it=>(filterCat==="all"||it.cat===filterCat)&&(!filterText||it.name.toLowerCase().includes(filterText.toLowerCase())))}
+function filterHtml(allCats){
+ return '<div class="filter"><input class="input" type="search" placeholder="素材名を検索" value="'+esc(filterText)+'" oninput="filterText=this.value;refreshList()"><select class="input" onchange="filterCat=this.value;refreshList()"><option value="all">すべての分類</option>'+allCats.map(k=>'<option value="'+k+'" '+(filterCat===k?"selected":"")+'>'+catName(k)+'</option>').join("")+'</select></div>'
+}
+function refreshList(){let el=$("listzone");if(el)el.innerHTML=view==="warehouse"?warehouseList():museumList()}
+function uses(id){let recipes=Object.values(REC).filter(r=>r.inputs[id]).map(r=>r.name);let orders=Object.values(ORDERS).filter(o=>o.inputs[id]).map(o=>o.name);return [...recipes,...orders].slice(0,8).join("、")|| (ITEMS[id].cat==="card"?"カード図鑑・博物館":ITEMS[id].cat==="rare"?"博物館への展示":"博物館・売却")}
+function sell(id){if(!ITEMS[id]||!take(id,1))return;S.coins+=ITEMS[id].price;save();renderTop();refreshList();toast(ITEMS[id].name+"を1個売却")}
+function warehouseList(){
+ let its=filterItems(Object.values(ITEMS).filter(it=>count(it.id)>0));return its.length?its.map(it=>'<div class="entry"><div class="row"><span style="font-size:25px;min-width:32px;text-align:center">'+it.icon+'</span><div><b>'+esc(it.name)+'</b><div class="source">入手：'+esc(it.source)+'</div><div class="source">用途：'+esc(uses(it.id))+'</div></div></div><div class="row"><b class="mono">×'+fmt(count(it.id))+'</b><button class="btn" title="1個売却" onclick="sell(\''+it.id+'\')">売却</button></div></div>').join(""):'<div class="empty">該当する素材はありません。</div>';
+}
+function warehousePage(){return heading("🏷️ 倉庫","素材の個数・入手場所・使い道を確認できます。",'<span class="chip">合計 '+fmt(totalOwned())+' 個</span>')+'<div class="panel">'+filterHtml([...Object.keys(SK),"rare","other"])+'<div id="listzone">'+warehouseList()+'</div></div>'}
+function donate(id){if(!ITEMS[id]||S.museum[id]||!take(id,1))return;S.museum[id]=1;S.coins+=ITEMS[id].price*3;log("博物館："+ITEMS[id].name+"を展示");maybeRank();save();renderTop();refreshList();toast("展示登録完了！ "+ITEMS[id].name)}
+function museumList(){
+ let its=filterItems(Object.values(ITEMS)).filter(it=>bookCat==="all"||bookCat==="seen"&&S.seen[it.id]||bookCat==="donate"&&count(it.id)&&!S.museum[it.id]||bookCat==="display"&&S.museum[it.id]);
+ return '<div class="cards">'+its.map(it=>{let known=S.seen[it.id],donated=S.museum[it.id];return '<div class="bookitem '+(!known?"locked":"")+'"><div class="row between"><span class="ico">'+(known?it.icon:"❔")+'</span>'+(donated?'<span class="chip green">展示済</span>':known?'<span class="chip">発見済</span>':"")+'</div><b class="'+(it.cat==="rare"?"rare"+it.tier:"")+'">'+esc(known?it.name:"未発見")+'</b><div class="small muted">'+esc(it.source)+'</div>'+(known?'<div class="small">累計 '+fmt(known)+' / 所持 '+fmt(count(it.id))+'</div>':"")+(it.cat==="rare"?'<div class="small rare'+it.tier+'">'+RARES[it.tier]+' · '+CHANCES[it.tier]+'%</div>':"")+(known&&!donated?'<button style="margin-top:8px" class="btn wide" '+(!count(it.id)?"disabled":"")+' onclick="donate(\''+it.id+'\')">1個寄贈</button>':"")+'</div>'}).join("")+'</div>';
+}
+function museumPage(){return heading("🏛️ 図鑑・博物館","発見記録は永久に残ります。各素材を1個寄贈すると展示できます。",'<span class="chip">'+Object.keys(S.museum).length+' 展示</span>')+'<div class="panel">'+filterHtml([...Object.keys(SK),"rare","other"])+'<div class="filter"><select class="input" onchange="bookCat=this.value;refreshList()"><option value="all" '+(bookCat==="all"?"selected":"")+'>全図鑑</option><option value="seen" '+(bookCat==="seen"?"selected":"")+'>発見済み</option><option value="donate" '+(bookCat==="donate"?"selected":"")+'>寄贈可能</option><option value="display" '+(bookCat==="display"?"selected":"")+'>展示済み</option></select></div><div id="listzone">'+museumList()+'</div></div>'}
+function rankPage(){return heading("🏅 工房ランク","普段の作業実績で自然に昇格。試験なし、失敗による降格なし。")+'<div class="stack">'+RANKS.map((r,i)=>'<div class="panel '+(i===S.rank?"rank":"")+'"><div class="row between"><h2>'+r.name+'</h2><span class="chip '+(i<=S.rank?"green":"")+'">'+(i===S.rank?"現在":i<S.rank?"達成済み":"未達成")+'</span></div>'+r.req.map(([name,test])=>'<div class="entry"><span>'+esc(name)+'</span><span class="'+(test()?"":"muted")+'">'+(test()?"✓ 達成":"未達成")+'</span></div>').join("")+(i>0?'<div class="small muted" style="margin-top:10px">昇格報酬：🪙 '+100*i+' ・パック '+i+'個</div>':"")+'</div>').join("")+'</div>'}
+function buyPack(currency){if(currency==="coin"){if(S.coins<25)return;S.coins-=25}else{if(!take("ticket",2))return}add("box",1);save();render();toast("未開封パックを1個入手！")}
+function shopPage(){return heading("🛍️ 雑貨店","作業で稼いだコインや仕事券を使えます。")+'<div class="grid"><div class="panel"><div style="font-size:45px">📦</div><h2>未開封カードパック</h2><p class="small muted">カード収集で、解禁済みの好きなシリーズを選べます。1パック5枚。</p><div class="stack"><button class="btn primary" '+(S.coins<25?"disabled":"")+' onclick="buyPack(\'coin\')">🪙 25 で購入</button><button class="btn" '+(count("ticket")<2?"disabled":"")+' onclick="buyPack(\'ticket\')">🎟️ 仕事券2枚で交換</button><button class="btn ghost" onclick="go(\'card\')">開封する（所持 '+count("box")+'）</button></div></div><div class="panel"><h2>所持資産</h2><div class="entry"><span>🪙 コイン</span><b>'+fmt(S.coins)+'</b></div><div class="entry"><span>🎟️ 仕事券</span><b>'+fmt(count("ticket"))+'</b></div><div class="entry"><span>📦 パック</span><b>'+fmt(count("box"))+'</b></div></div></div>'}
+function recordsPage(){
+ let counts=[10,50,100,500,1000,5000,10000,100000,1000000];
+ return heading("📚 職人記録","熟練度・資格・称号はリセットされません。")+'<div class="stack"><div class="panel"><h2>スキル一覧</h2>'+Object.keys(SK).map(k=>'<div class="entry"><div><b>'+SK[k][1]+' '+SK[k][0]+'</b> <span class="chip">'+qualification(k)+'</span><div class="small muted">Lv.'+levelData(k).l+' · '+fmt(S.skills[k].count)+' 回</div></div><button class="btn" onclick="go(\''+k+'\')">作業へ</button></div>').join("")+'</div><div class="panel"><h2>作業称号</h2><div class="cards">'+Object.keys(SK).flatMap(k=>counts.map(n=>'<div class="bookitem '+(S.skills[k].count>=n?"":"locked")+'"><b>'+SK[k][1]+' '+SK[k][0]+' '+fmt(n)+'回の職人</b><div class="small muted">'+fmt(Math.min(S.skills[k].count,n))+' / '+fmt(n)+'</div></div>')).join("")+'</div></div><div class="panel"><h2>希少ドロップ情報</h2>'+RARES.map((r,i)=>'<div class="entry"><span class="rare'+i+'">'+r+(i?" · "+treasures[i]:"")+'</span><b>'+CHANCES[i]+'%</b></div>').join("")+'<p class="small muted">各作業完了時に1回抽選。レア品の累計発見 '+fmt(S.stats.rare)+' 個。</p></div><div class="panel"><h2>作業履歴</h2>'+recent(null,60)+'</div></div>';
+}
+function exportSave(){let blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="kotsukotsu-save.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("バックアップを書き出しました")}
+function importSave(e){let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let v=JSON.parse(reader.result);if(v.version!==1||!v.skills||!v.inventory||!v.seen||!v.tasks||!v.museum||!Object.keys(SK).every(k=>v.skills[k]&&Number.isFinite(v.skills[k].xp))||!Number.isFinite(v.coins))throw Error();if(!confirm("現在のデータをバックアップの内容で置き換えますか？"))return;S=v;go("home");toast("データを復元しました")}catch(err){alert("有効なセーブデータではありません。")}};reader.readAsText(f)}
+function settingsPage(){return heading("⚙️ 設定・バックアップ","作業途中の状態も、ブラウザに自動保存されます。")+'<div class="stack"><div class="panel"><h2>セーブデータ</h2><p>'+ (saveError?"⚠️ このブラウザでは保存できません。":"同じブラウザ・同じ場所で開くと続きを遊べます。")+' ブラウザのデータ消去や別端末への移動に備えて、バックアップを保存してね。</p><div class="stack"><button class="btn primary" onclick="exportSave()">セーブをファイルに書き出す</button><label class="btn" style="text-align:center;cursor:pointer">バックアップを読み込む<input type="file" accept=".json,application/json" style="display:none" onchange="importSave(event)"></label></div></div><div class="panel"><h2>工房のルール</h2><p>時間制限、スタミナ、放置報酬、自動採取、試験、転生はありません。ミスしても素材やコインは失わず、途中の作業は再開できます。</p><p>この工房の素材や図鑑の性質・加工条件はゲーム内の架空設定です。</p></div></div>'}
+const NAVS=[["home","🏡","工房"],["warehouse","🏷️","倉庫"],["museum","🏛️","図鑑・博物館"],["orders","📜","納品"],["rank","🏅","工房ランク"],["shop","🛍️","雑貨店"],["records","📚","職人記録"],["settings","⚙️","設定"]];
+function renderTop(){$("topstats").innerHTML='<div><small>コイン</small>🪙 '+fmt(S.coins)+'</div><div class="stats-hide"><small>作業完了</small>'+fmt(S.total)+' 回</div><div><small>ランク</small>'+RANKS[S.rank].name+'</div>'}
+function renderNav(){
+ let html='<h3>工房</h3>'+NAVS.slice(0,5).map(([id,ic,n])=>'<button class="nav '+(view===id?"active":"")+'" onclick="go(\''+id+'\')">'+ic+' '+n+(id==="orders"&&S.orderTask?'<span class="dot"></span>':"")+'</button>').join("");
+ for(let group of ["採取","生産","検査","収集"]){html+='<h3>'+group+'</h3>'+Object.keys(SK).filter(k=>SK[k][2]===group).map(k=>'<button class="nav '+(view===k?"active":"")+'" onclick="go(\''+k+'\')">'+SK[k][1]+' '+SK[k][0]+(S.tasks[k]?'<span class="dot"></span>':"")+'<span class="nlevel">Lv.'+levelData(k).l+'</span></button>').join("")}
+ html+='<h3>その他</h3>'+NAVS.slice(5).map(([id,ic,n])=>'<button class="nav '+(view===id?"active":"")+'" onclick="go(\''+id+'\')">'+ic+' '+n+'</button>').join("");$("sidebar").innerHTML=html;
+ $("bottomnav").innerHTML='<button onclick="toggleMenu()"><span>☰</span>作業</button>'+NAVS.filter(x=>["home","warehouse","museum","orders","settings"].includes(x[0])).map(([id,ic,n])=>'<button class="'+(id===view?"active":"")+'" onclick="go(\''+id+'\')"><span>'+ic+'</span>'+ (id==="museum"?"図鑑":n)+'</button>').join("");
+}
+function render(){renderTop();renderNav();$("main").innerHTML=SK[view]?skillPage(view):({home:homePage,warehouse:warehousePage,museum:museumPage,orders:ordersPage,rank:rankPage,shop:shopPage,records:recordsPage,settings:settingsPage}[view]||homePage)();if(saveError)$("main").insertAdjacentHTML("afterbegin",'<p class="notice">自動保存が利用できません。設定からセーブを書き出してください。</p>')}
+dailyOrders();save();render();
+</script></body></html>
