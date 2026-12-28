@@ -37,6 +37,23 @@ header,.navWrap,.main,#view,.layout,.col,.panel,.landscape,.areaSwitch,.goalbar{
   .targetCount{flex-shrink:0}
   .itemName div{overflow-wrap:anywhere}
 }
+
+/* Keep repeated manual taps from triggering Safari's text/emoji selection menu. */
+html,body,body *{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+input,textarea,select,option,[contenteditable="true"]{
+  -webkit-user-select:auto;
+  user-select:auto;
+  -webkit-touch-callout:default;
+}
+.gatherButton,.landscape{touch-action:manipulation}
+.gatherButton>*,
+.dropresult,
+.focusTargets,
+.rareBurst{pointer-events:none}
 </style></head><body>
 <header><div class="head"><div class="brand"><div class="logo">⚒️</div><div><h1>こつこつ開拓工房</h1><div class="tiny muted">手仕事と、開拓の記録</div></div></div><div class="statsTop"><div><span>工房ランク</span><b id="rankTop">見習い</b></div><div><span>攻略済み</span><b id="clearTop">0 / 400</b></div><div class="desktopOnly"><span>累計採取</span><b id="tapTop">0</b></div></div></div></header>
 <div class="navWrap"><nav class="nav" id="nav"></nav></div>
@@ -154,6 +171,10 @@ function render(){updateHeader();renderNav();renderGoal();if(tab==="gather")rend
 function setTab(t){if(!["gather","craft","stage","inventory","book","record"].includes(t))return;tab=t;searchText="";if(t==="stage"&&!goal.rare)stagePage=Math.floor(goal.id/10);render();save();window.scrollTo({top:0,behavior:"instant"})}
 function download(){save(true);let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="kotsukotsu_save_"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("セーブデータを書き出しました")}
 function applySave(json){try{const x=readSave(json);if(!confirm("現在の進捗を読み込んだセーブで上書きしますか？"))return;state=x;goal=objective(state.goal);if(!isOpen(goal))state.goal=stageKey(Math.max(0,nextStage()),0);state.area=Math.min(state.area,unlockedArea());bonus=bonuses();tab=state.tab;craftArea=state.area;recent=[];render();save(true);toast("セーブを読み込みました")}catch(e){toast("読み込めませんでした："+e.message)}}
+function selectionAllowed(target){return !!(target&&target.closest&&target.closest('input,textarea,select,option,[contenteditable="true"]'))}
+document.addEventListener("selectstart",e=>{if(!selectionAllowed(e.target))e.preventDefault()},true);
+document.addEventListener("contextmenu",e=>{if(!selectionAllowed(e.target))e.preventDefault()},true);
+document.addEventListener("selectionchange",()=>{const sel=window.getSelection&&window.getSelection();if(!sel||sel.isCollapsed||!sel.anchorNode)return;const el=sel.anchorNode.nodeType===1?sel.anchorNode:sel.anchorNode.parentElement;if(!selectionAllowed(el)&&!selectionAllowed(document.activeElement))sel.removeAllRanges()});
 document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||b.disabled)return;let a=b.dataset.act,id=b.dataset.id;if(b.dataset.tab){setTab(b.dataset.tab);return}switch(a){
 case"gather":gather();break;
 case"area":state.area=+id;if(state.area<=unlockedArea()){state.last="";recent=[];render();save()}break;
